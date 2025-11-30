@@ -1,0 +1,23 @@
+
+- name: Installer PHP et ses extensions
+  apt:
+    name:
+      - php8.1-fpm
+      - php8.1-mysql
+      - php8.1-common
+      - php8.1-cli
+    state: present
+
+- name: Démarrer PHP-FPM
+  service:
+    name: php8.1-fpm
+    state: started
+    enabled: yes
+
+- name: Copier la page web de test
+  template:
+    src: index.php.j2
+    dest: /var/www/html/index.php
+    owner: www-data
+    group: www-data
+    mode: '0644'

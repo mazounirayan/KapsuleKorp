@@ -1,0 +1,18 @@
+- name: Configuration de base pour tous les serveurs
+  hosts: all
+  become: true
+  roles:
+    - common
+
+
+- name: Configuration des Serveurs Web
+  hosts: webservers
+  become: true
+  roles:
+    - nginx
+    - php 
+- name: Configuration des Bases de Données
+  hosts: dbservers
+  become: true
+  roles:
+    - mysql

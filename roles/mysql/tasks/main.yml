@@ -1,0 +1,28 @@
+
+- name: Installer MySQL et la librairie Python nécessaire
+  apt:
+    name:
+      - mysql-server
+      - python3-mysqldb
+    state: present
+
+- name: Démarrer le service MySQL
+  service:
+    name: mysql
+    state: started
+    enabled: yes
+
+- name: Créer la base de données applicative
+  mysql_db:
+    name: "{{ vault_mysql_db_name }}"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+
+- name: Créer l'utilisateur de la base de données
+  mysql_user:
+    name: "{{ vault_mysql_user }}"
+    password: "{{ vault_mysql_password }}"
+    priv: "{{ vault_mysql_db_name }}.*:ALL"
+    host: "%"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
