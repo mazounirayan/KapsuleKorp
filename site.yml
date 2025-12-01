@@ -1,18 +1,24 @@
 - name: Configuration de base pour tous les serveurs
   hosts: all
   become: true
+  vars_files:
+    - vars/become.yml
   roles:
     - common
-
 
 - name: Configuration des Serveurs Web
   hosts: webservers
   become: true
+  vars_files:
+    - vars/become.yml
   roles:
     - nginx
-    - php 
+    - php
+
 - name: Configuration des Bases de Données
   hosts: dbservers
   become: true
+  vars_files:
+    - vars/become.yml
   roles:
     - mysql
